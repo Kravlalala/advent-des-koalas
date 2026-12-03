@@ -13,7 +13,7 @@
   },
   "4": {
     "title": "Was für eine Tasche",
-    "visible": false 
+    "visible": true 
   },
   "5": {
     "title": "Ein kuscheliges Geheimnis",
@@ -24,7 +24,7 @@
     "visible": false 
   },
   "7": {
-    "title": "",
+    "title": "Ein Blick ins Verborgene",
     "visible": false 
   },
   "8": {
