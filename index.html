@@ -107,6 +107,20 @@
       .jigsaw-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; }
       .jigsaw-status { margin:0; font-weight:700; }
       .jigsaw-reset { min-height:44px; padding:10px 16px; border:2px solid #173332; background:transparent; color:#173332; font-weight:700; }
+      .word-game[hidden] { display:none; }
+      .word-game { padding:20px; background:#fff7e8; color:#173332; }
+      .word-game p { margin:0 0 16px; line-height:1.5; }
+      .word-hint { display:block; width:64px; height:64px; margin:0 auto 16px; image-rendering:pixelated; }
+      .word-answer { display:grid; gap:8px; margin-bottom:16px; }
+      .word-group { display:grid; gap:4px; grid-template-columns:repeat(9,minmax(0,1fr)); }
+      .word-slot { display:grid; place-items:center; aspect-ratio:1; min-width:0; border:2px solid #9bb9a8; background:#fff; font-size:1rem; font-weight:700; }
+      .word-bank { display:flex; flex-wrap:wrap; gap:8px; }
+      .word-letter, .word-action { min-width:44px; min-height:44px; border:2px solid #173332; background:#d8eadb; color:#173332; font-weight:700; font-size:1rem; }
+      .word-letter:disabled { visibility:hidden; }
+      .word-letter:focus-visible, .word-action:focus-visible { outline:4px solid #d88a21; outline-offset:2px; }
+      .word-status { min-height:1.5em; margin:16px 0 8px !important; font-weight:700; }
+      .word-actions { display:flex; flex-wrap:wrap; gap:8px; }
+      .word-action { padding:8px 12px; background:transparent; }
       .modal-close { position:absolute; top:14px; right:14px; width:44px; height:44px; border:0; border-radius:50%; background:#ffffff22; color:#fff; font-size:1.6rem; line-height:1; }
       .modal-top { position:relative; padding-right:64px; }
       @media (max-width:780px) { .calendar { grid-template-columns:repeat(4,1fr); } }
@@ -135,7 +149,8 @@
       </header>
       <section class="calendar-wrap" id="calendar"><div class="calendar" id="calendar-grid" aria-label="Adventskalender-Türchen"></div></section>
     </main>
-    <footer class="site-version">Version 0.2.0</footer>
+    <template id="word-template"><section class="word-game" aria-label="Buchstabenrätsel"><svg class="word-hint" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Hinweis: eine Koalapfote"><path fill="#3b5550" d="M2 5h2v3H2zM5 2h2v4H5zM9 2h2v4H9zM12 5h2v3h-2zM5 8h6v1h2v3h-1v1H4v-1H3V9h2z"/><path fill="#aabcb2" d="M3 5h1v2H3zm3-2h1v2H6zm4 0h1v2h-1zm3 2h1v2h-1zM5 9h6v1h1v2H4v-2h1z"/><path fill="#d99b92" d="M6 10h4v2H6z"/></svg><div class="word-answer" role="group" aria-label="Antwort: zwei Wörter mit drei und neun Buchstaben" aria-live="polite"></div><div class="word-bank" aria-label="Buchstaben"></div><p class="word-status" aria-live="polite"></p><div class="word-actions"><button class="word-action word-help" type="button">Hilfe</button><button class="word-action word-undo" type="button">Letzten Buchstaben entfernen</button><button class="word-action word-reset" type="button">Neu mischen</button></div></section></template>
+    <footer class="site-version">Version 0.3.0</footer>
     <template id="jigsaw-template"><section class="jigsaw" aria-label="Puzzle"><p class="jigsaw-instruction">Tippe zwei Teile an, um sie zu tauschen.</p><div class="jigsaw-grid" role="group" aria-label="Puzzle mit zwölf Teilen"></div><button class="jigsaw-reveal" type="button" aria-label="Bild antippen, um den Hinweis zu öffnen" hidden><img alt="Das gelöste Koala-Puzzle"></button><div class="jigsaw-footer"><p class="jigsaw-status" aria-live="polite"></p><button class="jigsaw-reset" type="button">Neu mischen</button></div></section></template>
     <dialog id="quest-dialog" aria-labelledby="modal-title"><div class="modal-top"><span class="eyebrow modal-day" id="modal-day">Türchen 1</span><button class="modal-close" id="modal-close" aria-label="Schließen">×</button><h2 id="modal-title">Ein kleines Abenteuer</h2></div><div class="modal-body"><img id="quest-image" class="quest-image" src="img/quest-1.png" alt="Pixelbild eines Schreibtischs mit Bildschirm, Tastatur und Maus" hidden><canvas id="color-image" class="color-image" role="img" aria-label="Pixelbild für Türchen 4 mit einstellbaren Farbkanälen" hidden></canvas><div id="color-puzzle" class="color-puzzle" hidden><div class="color-row"><label for="channel-red">Rot</label><input id="channel-red" type="range" min="0" max="100" value="100"><output for="channel-red">100 %</output></div><div class="color-row"><label for="channel-green">Grün</label><input id="channel-green" type="range" min="0" max="100" value="100"><output for="channel-green">100 %</output></div><div class="color-row"><label for="channel-blue">Blau</label><input id="channel-blue" type="range" min="0" max="100" value="100"><output for="channel-blue">100 %</output></div></div><div class="quest"><span class="quest-icon" id="modal-icon">🎄</span><div><strong>Koalas Aufgabe</strong><p id="modal-quest"></p></div></div><div class="reward" id="modal-reward"></div><div class="modal-actions"><button class="button secondary" style="color:var(--ink);border-color:#abc4b6" id="close-dialog">Später</button><button class="button primary" id="claim-reward">Geschafft!</button></div></div></dialog>
     <script>
@@ -158,6 +173,10 @@
       document.querySelector('.modal-body').appendChild(jigsaw);jigsaw.hidden=true;
       const jigsawGrid=jigsaw.querySelector('.jigsaw-grid'), jigsawStatus=jigsaw.querySelector('.jigsaw-status');
       const jigsawReveal=jigsaw.querySelector('.jigsaw-reveal'), jigsawInstruction=jigsaw.querySelector('.jigsaw-instruction');
+      const wordGame=document.querySelector('#word-template').content.firstElementChild.cloneNode(true);
+      document.querySelector('.modal-body').appendChild(wordGame);wordGame.hidden=true;
+      const wordBank=wordGame.querySelector('.word-bank'), wordAnswer=wordGame.querySelector('.word-answer'), wordStatus=wordGame.querySelector('.word-status');
+      let wordLetters=[], wordSelection=[];
       let jigsawPieces=[], selectedPiece=null, jigsawFrame='', jigsawImage='';
       const now=new Date(), currentDay=(now.getMonth()===11)?now.getDate():1;
       const previewAll=new URLSearchParams(window.location.search).get('preview')==='1';
@@ -169,13 +188,14 @@
       }
       async function openQuest(day){
         const request=++questRequest, image=document.querySelector('#quest-image'), title=document.querySelector('#modal-title');
-        dialog.classList.add('image-only'); image.hidden=true; image.removeAttribute('src'); colorCanvas.hidden=true; colorControls.hidden=true; originalPixels=null; jigsaw.hidden=true;
+        dialog.classList.add('image-only'); image.hidden=true; image.removeAttribute('src'); colorCanvas.hidden=true; colorControls.hidden=true; originalPixels=null; jigsaw.hidden=true; wordGame.hidden=true;
         title.textContent='Wird geladen …';
         document.querySelector('#modal-day').textContent=`Türchen ${day}`;
         dialog.showModal();
         const settings=await loadQuestSettings(day);
         if(request!==questRequest || !dialog.open)return;
         if(!settings || !settings.visible){title.textContent='Das ist noch ein Geheimnis';return;}
+        if(day===10){title.textContent=settings.title || 'Buchstabensalat';wordGame.hidden=false;resetWordGame();return;}
         // Add img/quest-N.gif or img/quest-N.png; GIF takes precedence if both exist.
         const rewardPromise=(async()=>await loadImage(`img/quest-${day}.gif`) || await loadImage(`img/quest-${day}.png`))();
         const [src,puzzleSrc]=await Promise.all([rewardPromise,day===6?loadImage('img/puzzle-6.png'):null]);
@@ -189,6 +209,40 @@
         image.src=src.src; image.alt=`Pixelbild für Türchen ${day}`; image.hidden=day===colorPuzzleDay;
         if(day===colorPuzzleDay)setupColorPuzzle(src.src,request,day);
       }
+      function resetWordGame(){
+        wordLetters=Array.from('TOESEPARATOR');
+        do { for(let i=wordLetters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wordLetters[i],wordLetters[j]]=[wordLetters[j],wordLetters[i]];} } while(wordLetters.join('')==='TOESEPARATOR');
+        wordSelection=[];wordStatus.textContent='';renderWordGame();
+      }
+      function renderWordGame(){
+        const answer=wordSelection.map(index=>wordLetters[index]).join('');
+        wordGame.querySelector('.word-help').disabled=answer.startsWith('TOE');
+        wordAnswer.replaceChildren();
+        [3,9].forEach((length,groupIndex)=>{
+          const group=document.createElement('div');group.className='word-group';
+          for(let i=0;i<length;i++){const slot=document.createElement('span');slot.className='word-slot';slot.textContent=answer[(groupIndex===0?0:3)+i] || '';group.appendChild(slot);}
+          wordAnswer.appendChild(group);
+        });
+        wordAnswer.setAttribute('aria-label',`Antwort: ${answer.slice(0,3) || 'leer'}, ${answer.slice(3) || 'leer'}; drei und neun Buchstaben`);
+        wordBank.replaceChildren();wordLetters.forEach((letter,index)=>{
+          const button=document.createElement('button');button.type='button';button.className='word-letter';button.textContent=letter;
+          button.disabled=wordSelection.includes(index)||answer==='TOESEPARATOR';
+          button.setAttribute('aria-label',`Buchstabe ${letter}`);
+          button.onclick=()=>{wordSelection.push(index);const current=wordSelection.map(i=>wordLetters[i]).join('');wordStatus.textContent=current==='TOESEPARATOR'?'Geschafft! Folge deiner Lösung, um den nächsten Hinweis zu finden. ✨':current.length===wordLetters.length?'Noch nicht ganz. Versuche es noch einmal.':'';renderWordGame();};
+          wordBank.appendChild(button);
+        });
+      }
+      wordGame.querySelector('.word-help').onclick=()=>{
+        const remaining=wordSelection.slice(3).map(index=>wordLetters[index]);
+        const wanted=[...'TOE',...remaining], used=[];
+        for(const letter of wanted){const index=wordLetters.findIndex((value,i)=>value===letter&&!used.includes(i));if(index<0){wordStatus.textContent='Entferne zuerst einige Buchstaben.';return;}used.push(index);}
+        wordSelection=used;
+        const answer=wordSelection.map(index=>wordLetters[index]).join('');
+        wordStatus.textContent=answer==='TOESEPARATOR'?'Geschafft! Folge deiner Lösung, um den nächsten Hinweis zu finden. ✨':answer.length===wordLetters.length?'Noch nicht ganz. Versuche es noch einmal.':'';
+        renderWordGame();
+      };
+      wordGame.querySelector('.word-undo').onclick=()=>{wordSelection.pop();wordStatus.textContent='';renderWordGame();};
+      wordGame.querySelector('.word-reset').onclick=resetWordGame;
       function setupJigsaw(source,rewardSrc){
         jigsawFrame=source.src;jigsawImage=rewardSrc;
         jigsawGrid.style.aspectRatio=`${source.naturalWidth} / ${source.naturalHeight}`;
