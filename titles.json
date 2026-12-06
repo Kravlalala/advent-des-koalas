@@ -21,10 +21,10 @@
   },
   "6": {
     "title": "Löse das Puzzle",
-    "visible": false 
+    "visible": true 
   },
   "7": {
-    "title": "Ein Blick ins Verborgene",
+    "title": "",
     "visible": false 
   },
   "8": {
