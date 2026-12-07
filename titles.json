@@ -29,10 +29,10 @@
   },
   "8": {
     "title": "Mystische Blume",
-    "visible": false 
+    "visible": true 
   },
   "9": {
-    "title": "",
+    "title": "Ein Hauch von Blüten",
     "visible": false
   },
   "10": {
