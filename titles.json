@@ -37,19 +37,19 @@
   },
   "10": {
     "title": "Koalas Winterpaare",
-    "visible": false 
+    "visible": true 
   },
   "11": {
-    "title": "",
-    "visible": false
+    "title": "Trocken getarnt",
+    "visible": true 
   },
   "12": {
-    "title": "",
-    "visible": false 
+    "title": "Ein Licht von oben",
+    "visible": true 
   },
   "13": {
-    "title": "",
-    "visible": false
+    "title": "Zwischen den Seiten",
+    "visible": false 
   },
   "14": {
     "title": "Buchstabensalat",
