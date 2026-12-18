@@ -150,6 +150,16 @@
       .tree-reveal { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer; z-index:2; }
       .tree-reveal:focus-visible { outline:4px solid #d88a21; outline-offset:3px; }
       .tree-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+      .snow-game[hidden], .snow-reveal[hidden] { display:none; }
+      .snow-game { padding:16px; background:#fff7e8; color:#173332; }
+      .snow-instruction { margin:0 0 12px; line-height:1.4; }
+      .snow-scene { position:relative; max-width:330px; margin:auto; }
+      .snow-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:6px; background:#355d55; }
+      .snow-cell { display:grid; place-items:center; min-width:0; min-height:44px; aspect-ratio:1; padding:0; border:0; background:#e8f4f4; color:#2d687b; font-size:1.6rem; font-weight:bold; touch-action:manipulation; }
+      .snow-cell svg { width:72%; height:72%; image-rendering:pixelated; }
+      .snow-cell:focus-visible { outline:4px solid #d88a21; outline-offset:-4px; z-index:1; }
+      .snow-reveal { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer; }
+      .snow-reveal:focus-visible { outline:4px solid #d88a21; outline-offset:3px; }
       .modal-close { position:absolute; top:14px; right:14px; width:44px; height:44px; border:0; border-radius:50%; background:#ffffff22; color:#fff; font-size:1.6rem; line-height:1; }
       .modal-top { position:relative; padding-right:64px; }
       @media (max-width:780px) { .calendar { grid-template-columns:repeat(4,1fr); } }
@@ -178,10 +188,11 @@
       </header>
       <section class="calendar-wrap" id="calendar"><div class="calendar" id="calendar-grid" aria-label="Adventskalender-Türchen"></div></section>
     </main>
+    <template id="snow-template"><section class="snow-game" aria-label="Schneeflockenvergleich"><p class="snow-instruction">Welche Schneeflocke ist anders?</p><div class="snow-scene"><div class="snow-grid" role="group" aria-label="Sechs Schneeflocken"></div><button type="button" class="snow-reveal" aria-label="Schneeflocken antippen, um den Hinweis zu öffnen" hidden></button></div><div class="jigsaw-footer"><p class="jigsaw-status snow-status" aria-live="polite"></p><button type="button" class="jigsaw-reset snow-reset">Neu starten</button></div></section></template>
     <template id="tree-template"><section class="tree-game" aria-label="Lass den Baum leuchten"><p class="tree-instruction">Merke dir die Reihenfolge und tippe sie nach.</p><div class="tree-scene" role="group" aria-label="Weihnachtsbaum mit fünf Lichtern"><svg viewBox="0 0 100 100" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3e6952" d="M46 7h8v5h5v7h6v7h5v7h5v8h-4v4h8v8h5v7h-5v4h8v8h5v9H8v-9h5v-8h8v-4h-5v-7h5v-8h8v-4h-4v-8h5v-7h5v-7h6v-7h5z"/><path fill="#254b3b" d="M8 81h84v6H8z"/><path fill="#795b40" d="M43 87h14v9H43z"/><path fill="#efbd4c" d="M48 1h4v4h4v4h-4v4h-4V9h-4V5h4z"/></svg><svg class="tree-koala" viewBox="0 0 32 32" aria-hidden="true"><use href="#koala-art"/></svg><button type="button" class="tree-light" aria-label="Rotes Licht, Stern">★</button><button type="button" class="tree-light" aria-label="Gelbes Licht, Kreis">●</button><button type="button" class="tree-light" aria-label="Blaues Licht, Raute">◆</button><button type="button" class="tree-light" aria-label="Lila Licht, Quadrat">■</button><button type="button" class="tree-light" aria-label="Oranges Licht, Herz">♥</button><button type="button" class="tree-reveal" aria-label="Baum antippen, um den Hinweis zu öffnen" hidden></button></div><div class="jigsaw-footer"><p class="jigsaw-status tree-status" aria-live="polite"></p><div class="tree-buttons"><button type="button" class="jigsaw-reset tree-replay">Nochmal zeigen</button><button type="button" class="jigsaw-reset tree-reset">Neu starten</button></div></div></section></template>
     <template id="memory-template"><section class="memory-game" aria-label="Koalas Winterpaare"><p class="memory-instruction">Finde alle passenden Paare.</p><div class="memory-grid" role="group" aria-label="Zwölf Memory-Karten"></div><button class="jigsaw-reveal memory-reveal" type="button" aria-label="Bild antippen, um den Hinweis zu öffnen" hidden><span class="memory-grid" aria-hidden="true"></span></button><div class="jigsaw-footer"><p class="jigsaw-status memory-status" aria-live="polite"></p><button class="jigsaw-reset memory-reset" type="button">Neu mischen</button></div></section></template>
     <template id="word-template"><section class="word-game" aria-label="Buchstabenrätsel"><svg class="word-hint" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Hinweis: eine Koalapfote"><path fill="#3b5550" d="M2 5h2v3H2zM5 2h2v4H5zM9 2h2v4H9zM12 5h2v3h-2zM5 8h6v1h2v3h-1v1H4v-1H3V9h2z"/><path fill="#aabcb2" d="M3 5h1v2H3zm3-2h1v2H6zm4 0h1v2h-1zm3 2h1v2h-1zM5 9h6v1h1v2H4v-2h1z"/><path fill="#d99b92" d="M6 10h4v2H6z"/></svg><div class="word-answer" role="group" aria-label="Antwort: zwei Wörter mit drei und neun Buchstaben" aria-live="polite"></div><div class="word-bank" aria-label="Buchstaben"></div><p class="word-status" aria-live="polite"></p><div class="word-actions"><button class="word-action word-help" type="button">Hilfe</button><button class="word-action word-undo" type="button">Letzten Buchstaben entfernen</button><button class="word-action word-reset" type="button">Neu mischen</button></div></section></template>
-    <footer class="site-version">Version 0.12.0</footer>
+    <footer class="site-version">Version 0.13.0</footer>
     <template id="jigsaw-template"><section class="jigsaw" aria-label="Puzzle"><p class="jigsaw-instruction">Tippe zwei Teile an, um sie zu tauschen.</p><div class="jigsaw-grid" role="group" aria-label="Puzzle mit zwölf Teilen"></div><button class="jigsaw-reveal" type="button" aria-label="Bild antippen, um den Hinweis zu öffnen" hidden><img alt="Das gelöste Koala-Puzzle"></button><div class="jigsaw-footer"><p class="jigsaw-status" aria-live="polite"></p><button class="jigsaw-reset" type="button">Neu mischen</button></div></section></template>
     <dialog id="quest-dialog" aria-labelledby="modal-title"><div class="modal-top"><span class="eyebrow modal-day" id="modal-day">Türchen 1</span><button class="modal-close" id="modal-close" aria-label="Schließen">×</button><h2 id="modal-title">Ein kleines Abenteuer</h2></div><div class="modal-body"><img id="quest-image" class="quest-image" src="img/quest-1.png" alt="Pixelbild eines Schreibtischs mit Bildschirm, Tastatur und Maus" hidden><canvas id="color-image" class="color-image" role="img" aria-label="Pixelbild für Türchen 4 mit einstellbaren Farbkanälen" hidden></canvas><div id="color-puzzle" class="color-puzzle" hidden><div class="color-row"><label for="channel-red">Rot</label><input id="channel-red" type="range" min="0" max="100" value="100"><output for="channel-red">100 %</output></div><div class="color-row"><label for="channel-green">Grün</label><input id="channel-green" type="range" min="0" max="100" value="100"><output for="channel-green">100 %</output></div><div class="color-row"><label for="channel-blue">Blau</label><input id="channel-blue" type="range" min="0" max="100" value="100"><output for="channel-blue">100 %</output></div></div><div class="quest"><span class="quest-icon" id="modal-icon">🎄</span><div><strong>Koalas Aufgabe</strong><p id="modal-quest"></p></div></div><div class="reward" id="modal-reward"></div><div class="modal-actions"><button class="button secondary" style="color:var(--ink);border-color:#abc4b6" id="close-dialog">Später</button><button class="button primary" id="claim-reward">Geschafft!</button></div></div></dialog>
     <script>
@@ -211,6 +222,17 @@
       document.querySelector('.modal-body').appendChild(memoryGame);memoryGame.hidden=true;
       const treeGame=document.querySelector('#tree-template').content.firstElementChild.cloneNode(true);
       document.querySelector('.modal-body').appendChild(treeGame);treeGame.hidden=true;
+      const snowGame=document.querySelector('#snow-template').content.firstElementChild.cloneNode(true);
+      document.querySelector('.modal-body').appendChild(snowGame);snowGame.hidden=true;
+      const snowGrid=snowGame.querySelector('.snow-grid'), snowStatus=snowGame.querySelector('.snow-status'), snowReveal=snowGame.querySelector('.snow-reveal');
+      const snowDesigns=[
+        {core:'M16 2v28M2 16h28M6 6l20 20M26 6L6 26',branches:['M16 7l-4-3','M16 7l4-3','M25 16l3-4','M25 16l3 4','M16 25l4 3','M16 25l-4 3','M7 16l-3 4','M7 16l-3-4'],descriptions:['oben links','oben rechts','rechts oben','rechts unten','unten rechts','unten links','links unten','links oben']},
+        {core:'M16 2v28M3 9l26 14M3 23L29 9',branches:['M16 7l-4-3','M16 7l4-3','M25 11l-1-5','M25 11l5 1','M25 21l5-1','M25 21l-1 5','M16 25l4 3','M16 25l-4 3','M7 21l1 5','M7 21l-5-1','M7 11l-5 1','M7 11l1-5'],descriptions:['oben links','oben rechts','rechts oben an der oberen Spitze','rechts unten an der oberen Spitze','rechts oben an der unteren Spitze','rechts unten an der unteren Spitze','unten rechts','unten links','links unten an der unteren Spitze','links oben an der unteren Spitze','links unten an der oberen Spitze','links oben an der oberen Spitze']},
+        {core:'M16 2v28M2 16h28M16 8l8 8-8 8-8-8zM10 10l12 12M22 10L10 22',branches:['M16 6l-4-3','M16 6l4-3','M26 16l3-4','M26 16l3 4','M16 26l4 3','M16 26l-4 3','M6 16l-3 4','M6 16l-3-4'],descriptions:['oben links','oben rechts','rechts oben','rechts unten','unten rechts','unten links','links unten','links oben']},
+        {core:'M16 3v26M3 16h26M7 7l18 18M25 7L7 25M16 8l8 8-8 8-8-8z',branches:['M11 4l5 4','M21 4l-5 4','M28 11l-4 5','M28 21l-4-5','M21 28l-5-4','M11 28l5-4','M4 21l4-5','M4 11l4 5'],descriptions:['oben links','oben rechts','rechts oben','rechts unten','unten rechts','unten links','links unten','links oben']},
+        {core:'M16 2v28M3 9l26 14M3 23L29 9M16 10l5 3v6l-5 3-5-3v-6z',branches:['M16 6l-4-3','M16 6l4-3','M25 11l-1-5','M25 11l5 1','M25 21l5-1','M25 21l-1 5','M16 26l4 3','M16 26l-4 3','M7 21l1 5','M7 21l-5-1','M7 11l-5 1','M7 11l1-5'],descriptions:['oben links','oben rechts','rechts oben','rechts oben','rechts unten','rechts unten','unten rechts','unten links','links unten','links unten','links oben','links oben']}
+      ];
+      let snowRound=0,snowOdd=0,snowVariants=[],snowChanges=[],snowLastDetail=null,snowRevision=0,snowDone=false,snowReward=null;
       const treeLights=Array.from(treeGame.querySelectorAll('.tree-light')), treeStatus=treeGame.querySelector('.tree-status'), treeReplay=treeGame.querySelector('.tree-replay'), treeReveal=treeGame.querySelector('.tree-reveal');
       let treeSequence=[],treePosition=0,treeRound=0,treeTimer=null,treeRevision=0,treePlaying=false,treeReward=null;
       const memoryGrid=memoryGame.querySelector('.memory-grid'), memoryStatus=memoryGame.querySelector('.memory-status'), memoryReveal=memoryGame.querySelector('.memory-reveal');
@@ -235,7 +257,7 @@
       }
       async function openQuest(day){
         const request=++questRequest, image=document.querySelector('#quest-image'), title=document.querySelector('#modal-title');
-        dialog.classList.add('image-only'); image.hidden=true; image.removeAttribute('src'); colorCanvas.hidden=true; colorControls.hidden=true; originalPixels=null; jigsaw.hidden=true; wordGame.hidden=true; memoryGame.hidden=true; treeGame.hidden=true; cancelMemory(); cancelTree();
+        dialog.classList.add('image-only'); image.hidden=true; image.removeAttribute('src'); colorCanvas.hidden=true; colorControls.hidden=true; originalPixels=null; jigsaw.hidden=true; wordGame.hidden=true; memoryGame.hidden=true; treeGame.hidden=true; snowGame.hidden=true; cancelMemory(); cancelTree(); cancelSnow();
         title.textContent='Wird geladen …';
         document.querySelector('#modal-day').textContent=`Türchen ${day}`;
         dialog.showModal();
@@ -245,6 +267,7 @@
         if(day===14){title.textContent=settings.title || 'Buchstabensalat';wordGame.hidden=false;resetWordGame();return;}
         if(day===10){title.textContent=settings.title || 'Koalas Winterpaare';memoryGame.hidden=false;resetMemory();return;}
         if(day===18){title.textContent=settings.title || 'Lass den Baum leuchten';treeGame.hidden=false;resetTree();return;}
+        if(day===22){title.textContent=settings.title || 'Geheimfach';snowGame.hidden=false;resetSnow();return;}
         // Add img/quest-N.gif or img/quest-N.png; GIF takes precedence if both exist.
         const rewardPromise=(async()=>await loadImage(`img/quest-${day}.gif`) || await loadImage(`img/quest-${day}.png`))();
         const [src,puzzleSrc]=await Promise.all([rewardPromise,day===6?loadImage('img/puzzle-6.png'):null]);
@@ -258,6 +281,28 @@
         image.src=src.src; image.alt=`Pixelbild für Türchen ${day}`; image.hidden=day===colorPuzzleDay;
         if(day===colorPuzzleDay)setupColorPuzzle(src.src,request,day);
       }
+      function cancelSnow(){snowRevision++;}
+      function resetSnow(){
+        cancelSnow();snowRound=0;snowDone=false;snowReward=null;snowLastDetail=null;snowChanges=['missing','thin','thin','thick','thick'];for(let i=snowChanges.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[snowChanges[i],snowChanges[j]]=[snowChanges[j],snowChanges[i]];}snowVariants=[...snowDesigns];for(let i=snowVariants.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[snowVariants[i],snowVariants[j]]=[snowVariants[j],snowVariants[i]];}snowReveal.hidden=true;snowGame.querySelector('.snow-scene').hidden=false;snowGame.querySelector('.snow-instruction').hidden=false;document.querySelector('#quest-image').hidden=true;snowGrid.replaceChildren();
+        for(let index=0;index<6;index++){const cell=document.createElement('button');cell.type='button';cell.className='snow-cell';cell.onclick=()=>selectSnow(index);snowGrid.appendChild(cell);}nextSnowRound();
+      }
+      function nextSnowRound(){
+        snowRound++;snowOdd=Math.floor(Math.random()*6);const design=snowVariants[snowRound-1],change=snowChanges[snowRound-1],choices=design.branches.map((_,index)=>index).filter(index=>design.descriptions[index]!==snowLastDetail),detail=choices[Math.floor(Math.random()*choices.length)];snowLastDetail=design.descriptions[detail];snowStatus.textContent=`Runde ${snowRound} von ${snowDesigns.length}`;
+        Array.from(snowGrid.children).forEach((cell,index)=>{const odd=index===snowOdd;cell.disabled=false;cell.setAttribute('aria-label',`Schneeflocke ${index+1}: ${odd?(change==='missing'?'ein Zweig fehlt ':change==='thin'?'ein dünnerer Zweig ':'ein dickerer Zweig ')+design.descriptions[detail]:'alle Zweige gleichmäßig'}`);const branches=design.branches.filter((_,branch)=>!odd||branch!==detail).join('');const changedBranch=odd&&change!=='missing'?`<path d="${design.branches[detail]}" fill="none" stroke="currentColor" stroke-width="${change==='thin'?1:3}"/>`:'';cell.innerHTML=`<svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path d="${design.core}${branches}" fill="none" stroke="currentColor" stroke-width="2"/>${changedBranch}</svg>`;});
+      }
+      async function finishSnow(revision,request){
+        snowStatus.textContent='Geschafft! ✨';const reward=await loadImage('img/quest-22.gif') || await loadImage('img/quest-22.png');
+        if(revision!==snowRevision || request!==questRequest || !dialog.open)return;
+        if(reward){snowReward=reward.src;snowGame.querySelector('.snow-instruction').hidden=true;snowReveal.hidden=false;snowStatus.textContent='Geschafft! Tippe auf das Bild für deinen Hinweis. ✨';snowReveal.focus();}
+        else snowStatus.textContent='Geschafft! Dein Hinweis bleibt noch ein Geheimnis. ✨';
+      }
+      function selectSnow(index){
+        if(snowDone)return;if(index!==snowOdd){snowStatus.textContent=`Runde ${snowRound} von ${snowDesigns.length}: Fast! Schau noch einmal hin.`;return;}
+        if(snowRound<snowDesigns.length){nextSnowRound();return;}snowDone=true;Array.from(snowGrid.children).forEach(cell=>cell.disabled=true);finishSnow(snowRevision,questRequest);
+      }
+      snowGame.querySelector('.snow-reset').onclick=resetSnow;
+      snowReveal.onclick=()=>{if(!snowReward)return;snowReveal.hidden=true;snowGame.querySelector('.snow-scene').hidden=true;snowGame.querySelector('.snow-instruction').hidden=true;const image=document.querySelector('#quest-image');image.src=snowReward;image.alt='Dein Hinweis für Türchen 22';image.hidden=false;snowStatus.textContent='Hier ist dein Hinweis!';dialog.scrollTop=0;snowGame.querySelector('.snow-reset').focus();};
+      dialog.addEventListener('close',cancelSnow);
       function cancelTree(){treeRevision++;if(treeTimer!==null){clearTimeout(treeTimer);treeTimer=null;}treeLights.forEach(light=>light.classList.remove('is-lit'));treePlaying=false;}
       function treeSetEnabled(enabled){treeLights.forEach(light=>light.disabled=!enabled);treeReplay.disabled=!enabled;}
       function resetTree(){
