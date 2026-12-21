@@ -3,7 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finale</title>
+  <meta name="theme-color" content="#102f31">
+  <meta name="description" content="Das große Finale von Advent des Koalas.">
+  <title>Frohe Weihnachten! · Advent des Koalas</title>
+  <style>
+    * { box-sizing:border-box; }
+    html { background:#102f31; }
+    body { margin:0; min-height:100vh; min-height:100dvh; color:#fff7e8; font-family:system-ui,-apple-system,sans-serif; background:radial-gradient(ellipse at 50% 30%,#285d50 0,#123d38 48%,#102f31 100%); }
+    .finale { position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; padding:clamp(28px,6vw,64px) 20px max(36px,env(safe-area-inset-bottom)); text-align:center; overflow:hidden; }
+    .finale::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.5; background-image:radial-gradient(#fff7e8 1.5px,transparent 2px),radial-gradient(#e9c873 1px,transparent 1.5px); background-size:83px 89px,131px 107px; background-position:12px 19px,58px 42px; pointer-events:none; }
+    .brand { margin:0 0 26px; color:#d5e7d8; font-size:.72rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    .eyebrow { display:inline-block; margin:0; padding:8px 14px; border:2px solid #e8c66f; color:#f9dc91; font-size:.7rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { margin:16px 0 8px; max-width:750px; color:#fff7e8; font-family:Georgia,serif; font-size:clamp(2.4rem,8vw,4.6rem); line-height:1.04; letter-spacing:-.035em; text-wrap:balance; }
+    .message { margin:0 0 clamp(22px,4vw,36px); color:#d4e7d8; font-size:clamp(1rem,2.6vw,1.2rem); line-height:1.5; }
+    .picture { position:relative; width:min(100%,720px); padding:7px; background:#fff3d4; border:3px solid #102f31; box-shadow:0 0 0 3px #d4ae55, 0 14px 0 #092824, 0 25px 45px #061d1a88; }
+    .picture::before, .picture::after { content:"✦"; position:absolute; z-index:1; top:-18px; color:#f9d477; font-size:1.5rem; line-height:1; }
+    .picture::before { left:-13px; } .picture::after { right:-13px; }
+    .picture img { display:block; width:100%; height:auto; }
+    .greeting { margin:clamp(36px,6vw,52px) 0 0; color:#f9dc91; font-family:Georgia,serif; font-size:clamp(1.7rem,5.5vw,2.5rem); font-weight:bold; }
+    .stars { margin:12px 0 0; color:#e4bd5f; font-size:.9rem; letter-spacing:.6em; padding-left:.6em; }
+    @media (max-width:440px) { .finale { padding-left:16px; padding-right:16px; } .brand { margin-bottom:22px; } .picture { padding:5px; } }
+  </style>
 </head>
-<body></body>
+<body>
+  <main class="finale">
+    <p class="brand">Advent des Koalas</p>
+    <p class="eyebrow">Das große Finale</p>
+    <h1>Du hast es geschafft!</h1>
+    <p class="message">Was für ein wunderbares Abenteuer mit Koala.</p>
+    <div class="picture"><img src="finale.gif" width="768" height="512" alt="Ein Hase schenkt Koala vor dem Weihnachtsbaum ein Geschenk"></div>
+    <p class="greeting">Frohe Weihnachten!</p>
+    <p class="stars" aria-hidden="true">✦ ✦ ✦</p>
+  </main>
+</body>
 </html>

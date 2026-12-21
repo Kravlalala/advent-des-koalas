@@ -160,6 +160,32 @@
       .snow-cell:focus-visible { outline:4px solid #d88a21; outline-offset:-4px; z-index:1; }
       .snow-reveal { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer; }
       .snow-reveal:focus-visible { outline:4px solid #d88a21; outline-offset:3px; }
+      .final-maze[hidden], .maze-reveal[hidden], .maze-next[hidden], .maze-link[hidden], .maze-controls[hidden], .maze-reset[hidden], .sleigh-game[hidden], .sleigh-retry[hidden], .sleigh-flap[hidden] { display:none; }
+      .final-maze { padding:16px; background:#fff7e8; color:#173332; }
+      .maze-instruction { margin:0 0 12px; line-height:1.4; }
+      .maze-scene { position:relative; max-width:330px; margin:auto; }
+      .maze-grid { display:grid; grid-template-columns:repeat(15,minmax(0,1fr)); gap:1px; padding:2px; background:#355d55; }
+      .maze-cell { display:grid; place-items:center; min-width:0; min-height:0; aspect-ratio:1; padding:0; border:0; background:#e8f4f4; color:#b27817; font-size:clamp(.65rem,3vw,1rem); font-weight:bold; touch-action:manipulation; }
+      .maze-cell.is-wall { background:#356555; box-shadow:inset 2px 2px #4c8069; }
+      .maze-cell.is-current { background:#f7d788; }
+      .maze-cell svg { width:80%; height:80%; image-rendering:pixelated; }
+      .maze-cell:focus-visible { outline:4px solid #d88a21; outline-offset:-4px; z-index:1; }
+      .maze-reveal { position:absolute; inset:0; width:100%; height:100%; border:0; background:transparent; cursor:pointer; }
+      .maze-reveal:focus-visible { outline:4px solid #d88a21; outline-offset:3px; }
+      .maze-controls { display:grid; grid-template-columns:repeat(3,48px); grid-template-areas:'. up .' 'left down right'; gap:5px; justify-content:center; margin:12px auto 0; }
+      .maze-direction { min-width:48px; min-height:48px; padding:0; border:2px solid #173332; background:#d8eadb; color:#173332; font-size:1.5rem; font-weight:bold; touch-action:manipulation; }
+      .maze-direction:focus-visible { outline:4px solid #d88a21; outline-offset:2px; }
+      .maze-direction[data-direction="up"] { grid-area:up; }
+      .maze-direction[data-direction="left"] { grid-area:left; }
+      .maze-direction[data-direction="down"] { grid-area:down; }
+      .maze-direction[data-direction="right"] { grid-area:right; }
+      .maze-footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; }
+      .maze-actions { display:flex; flex-wrap:wrap; gap:8px; }
+      .maze-link { display:inline-flex; align-items:center; text-decoration:none; }
+      .sleigh-game { max-width:330px; margin:auto; text-align:center; }
+      .sleigh-canvas { display:block; width:100%; height:auto; border:3px solid #355d55; background:#b9daf0; image-rendering:pixelated; touch-action:manipulation; cursor:pointer; }
+      .sleigh-canvas:focus-visible { outline:4px solid #d88a21; outline-offset:3px; }
+      .sleigh-flap { min-width:140px; min-height:48px; margin:10px auto 0; border:2px solid #173332; background:#f7d788; color:#173332; font-weight:bold; touch-action:manipulation; }
       .modal-close { position:absolute; top:14px; right:14px; width:44px; height:44px; border:0; border-radius:50%; background:#ffffff22; color:#fff; font-size:1.6rem; line-height:1; }
       .modal-top { position:relative; padding-right:64px; }
       @media (max-width:780px) { .calendar { grid-template-columns:repeat(4,1fr); } }
@@ -188,11 +214,12 @@
       </header>
       <section class="calendar-wrap" id="calendar"><div class="calendar" id="calendar-grid" aria-label="Adventskalender-Türchen"></div></section>
     </main>
+    <template id="maze-template"><section class="final-maze" aria-label="Koalas letztes Abenteuer"><p class="maze-instruction">Führe Koala mit den Pfeilen oder benachbarten Feldern zum Stern. Ein falscher Schritt beendet das Spiel.</p><div class="maze-scene"><div class="maze-grid" role="group" aria-label="Labyrinth"></div><button type="button" class="maze-reveal" aria-label="Labyrinth antippen, um den Hinweis zu öffnen" hidden></button></div><div class="maze-controls" role="group" aria-label="Koala bewegen"><button type="button" class="maze-direction" data-direction="up" aria-label="Nach oben">▲</button><button type="button" class="maze-direction" data-direction="left" aria-label="Nach links">◀</button><button type="button" class="maze-direction" data-direction="down" aria-label="Nach unten">▼</button><button type="button" class="maze-direction" data-direction="right" aria-label="Nach rechts">▶</button></div><div class="sleigh-game" hidden><canvas class="sleigh-canvas" width="320" height="300" tabindex="0" role="button" aria-label="Tippen oder Leertaste drücken, um Koalas Schlitten fliegen zu lassen"></canvas><button type="button" class="sleigh-flap">Fliegen</button></div><div class="maze-footer"><p class="jigsaw-status maze-status" aria-live="polite"></p><div class="maze-actions"><button type="button" class="jigsaw-reset maze-next" hidden>Weiter zu Level 2</button><button type="button" class="jigsaw-reset sleigh-retry" hidden>Nochmal fliegen</button><a class="jigsaw-reset maze-link" href="finale/" hidden>Zum Finale</a><button type="button" class="jigsaw-reset maze-reset">Neu starten</button></div></div></section></template>
     <template id="snow-template"><section class="snow-game" aria-label="Schneeflockenvergleich"><p class="snow-instruction">Welche Schneeflocke ist anders?</p><div class="snow-scene"><div class="snow-grid" role="group" aria-label="Sechs Schneeflocken"></div><button type="button" class="snow-reveal" aria-label="Schneeflocken antippen, um den Hinweis zu öffnen" hidden></button></div><div class="jigsaw-footer"><p class="jigsaw-status snow-status" aria-live="polite"></p><button type="button" class="jigsaw-reset snow-reset">Neu starten</button></div></section></template>
     <template id="tree-template"><section class="tree-game" aria-label="Lass den Baum leuchten"><p class="tree-instruction">Merke dir die Reihenfolge und tippe sie nach.</p><div class="tree-scene" role="group" aria-label="Weihnachtsbaum mit fünf Lichtern"><svg viewBox="0 0 100 100" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3e6952" d="M46 7h8v5h5v7h6v7h5v7h5v8h-4v4h8v8h5v7h-5v4h8v8h5v9H8v-9h5v-8h8v-4h-5v-7h5v-8h8v-4h-4v-8h5v-7h5v-7h6v-7h5z"/><path fill="#254b3b" d="M8 81h84v6H8z"/><path fill="#795b40" d="M43 87h14v9H43z"/><path fill="#efbd4c" d="M48 1h4v4h4v4h-4v4h-4V9h-4V5h4z"/></svg><svg class="tree-koala" viewBox="0 0 32 32" aria-hidden="true"><use href="#koala-art"/></svg><button type="button" class="tree-light" aria-label="Rotes Licht, Stern">★</button><button type="button" class="tree-light" aria-label="Gelbes Licht, Kreis">●</button><button type="button" class="tree-light" aria-label="Blaues Licht, Raute">◆</button><button type="button" class="tree-light" aria-label="Lila Licht, Quadrat">■</button><button type="button" class="tree-light" aria-label="Oranges Licht, Herz">♥</button><button type="button" class="tree-reveal" aria-label="Baum antippen, um den Hinweis zu öffnen" hidden></button></div><div class="jigsaw-footer"><p class="jigsaw-status tree-status" aria-live="polite"></p><div class="tree-buttons"><button type="button" class="jigsaw-reset tree-replay">Nochmal zeigen</button><button type="button" class="jigsaw-reset tree-reset">Neu starten</button></div></div></section></template>
     <template id="memory-template"><section class="memory-game" aria-label="Koalas Winterpaare"><p class="memory-instruction">Finde alle passenden Paare.</p><div class="memory-grid" role="group" aria-label="Zwölf Memory-Karten"></div><button class="jigsaw-reveal memory-reveal" type="button" aria-label="Bild antippen, um den Hinweis zu öffnen" hidden><span class="memory-grid" aria-hidden="true"></span></button><div class="jigsaw-footer"><p class="jigsaw-status memory-status" aria-live="polite"></p><button class="jigsaw-reset memory-reset" type="button">Neu mischen</button></div></section></template>
     <template id="word-template"><section class="word-game" aria-label="Buchstabenrätsel"><svg class="word-hint" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Hinweis: eine Koalapfote"><path fill="#3b5550" d="M2 5h2v3H2zM5 2h2v4H5zM9 2h2v4H9zM12 5h2v3h-2zM5 8h6v1h2v3h-1v1H4v-1H3V9h2z"/><path fill="#aabcb2" d="M3 5h1v2H3zm3-2h1v2H6zm4 0h1v2h-1zm3 2h1v2h-1zM5 9h6v1h1v2H4v-2h1z"/><path fill="#d99b92" d="M6 10h4v2H6z"/></svg><div class="word-answer" role="group" aria-label="Antwort: zwei Wörter mit drei und neun Buchstaben" aria-live="polite"></div><div class="word-bank" aria-label="Buchstaben"></div><p class="word-status" aria-live="polite"></p><div class="word-actions"><button class="word-action word-help" type="button">Hilfe</button><button class="word-action word-undo" type="button">Letzten Buchstaben entfernen</button><button class="word-action word-reset" type="button">Neu mischen</button></div></section></template>
-    <footer class="site-version">Version 0.15.0</footer>
+    <footer class="site-version">Version 0.16.0</footer>
     <template id="jigsaw-template"><section class="jigsaw" aria-label="Puzzle"><p class="jigsaw-instruction">Tippe zwei Teile an, um sie zu tauschen.</p><div class="jigsaw-grid" role="group" aria-label="Puzzle mit zwölf Teilen"></div><button class="jigsaw-reveal" type="button" aria-label="Bild antippen, um den Hinweis zu öffnen" hidden><img alt="Das gelöste Koala-Puzzle"></button><div class="jigsaw-footer"><p class="jigsaw-status" aria-live="polite"></p><button class="jigsaw-reset" type="button">Neu mischen</button></div></section></template>
     <dialog id="quest-dialog" aria-labelledby="modal-title"><div class="modal-top"><span class="eyebrow modal-day" id="modal-day">Türchen 1</span><button class="modal-close" id="modal-close" aria-label="Schließen">×</button><h2 id="modal-title">Ein kleines Abenteuer</h2></div><div class="modal-body"><img id="quest-image" class="quest-image" src="img/quest-1.png" alt="Pixelbild eines Schreibtischs mit Bildschirm, Tastatur und Maus" hidden><canvas id="color-image" class="color-image" role="img" aria-label="Pixelbild für Türchen 4 mit einstellbaren Farbkanälen" hidden></canvas><div id="color-puzzle" class="color-puzzle" hidden><div class="color-row"><label for="channel-red">Rot</label><input id="channel-red" type="range" min="0" max="100" value="100"><output for="channel-red">100 %</output></div><div class="color-row"><label for="channel-green">Grün</label><input id="channel-green" type="range" min="0" max="100" value="100"><output for="channel-green">100 %</output></div><div class="color-row"><label for="channel-blue">Blau</label><input id="channel-blue" type="range" min="0" max="100" value="100"><output for="channel-blue">100 %</output></div></div><div class="quest"><span class="quest-icon" id="modal-icon">🎄</span><div><strong>Koalas Aufgabe</strong><p id="modal-quest"></p></div></div><div class="reward" id="modal-reward"></div><div class="modal-actions"><button class="button secondary" style="color:var(--ink);border-color:#abc4b6" id="close-dialog">Später</button><button class="button primary" id="claim-reward">Geschafft!</button></div></div></dialog>
     <script>
@@ -224,6 +251,14 @@
       document.querySelector('.modal-body').appendChild(treeGame);treeGame.hidden=true;
       const snowGame=document.querySelector('#snow-template').content.firstElementChild.cloneNode(true);
       document.querySelector('.modal-body').appendChild(snowGame);snowGame.hidden=true;
+      const mazeGame=document.querySelector('#maze-template').content.firstElementChild.cloneNode(true);
+      document.querySelector('.modal-body').appendChild(mazeGame);mazeGame.hidden=true;
+      const mazeGrid=mazeGame.querySelector('.maze-grid'), mazeStatus=mazeGame.querySelector('.maze-status'), mazeReveal=mazeGame.querySelector('.maze-reveal'), mazeNext=mazeGame.querySelector('.maze-next'), mazeLink=mazeGame.querySelector('.maze-link'), mazeControls=mazeGame.querySelector('.maze-controls');
+      const sleighGame=mazeGame.querySelector('.sleigh-game'), sleighCanvas=mazeGame.querySelector('.sleigh-canvas'), sleighFlapButton=mazeGame.querySelector('.sleigh-flap'), sleighRetry=mazeGame.querySelector('.sleigh-retry'), sleighContext=sleighCanvas.getContext('2d');
+      const mazeMaps=[['###############','#.......#....G#','#.#####.#####.#','#...#.........#','#.#.###.#####.#','#.#...#.#...#.#','#.###.###.#.#.#','#...#...#.#.#.#','###.###.#.#.###','#.....#...#...#','#######.#####.#','#.....#.#.....#','#.###.###.###.#','#S#.......#...#','###############']];
+      let mazeLevel=0,mazePosition=0,mazeRevision=0,mazeDone=false,mazeReward=null;
+      const sleighGoal=24,sleighGap=100,sleighWidth=48,sleighHeight=36;
+      let sleighFrame=null,sleighRunning=false,sleighEnded=false,sleighLastTime=null,sleighY=132,sleighVelocity=0,sleighPipes=[],sleighSpawn=0,sleighCreated=0,sleighScore=0,sleighLastGap=150,sleighElapsed=0;
       const snowGrid=snowGame.querySelector('.snow-grid'), snowStatus=snowGame.querySelector('.snow-status'), snowReveal=snowGame.querySelector('.snow-reveal');
       const snowDesigns=[
         {core:'M16 2v28M2 16h28M6 6l20 20M26 6L6 26',branches:['M16 7l-4-3','M16 7l4-3','M25 16l3-4','M25 16l3 4','M16 25l4 3','M16 25l-4 3','M7 16l-3 4','M7 16l-3-4'],descriptions:['oben links','oben rechts','rechts oben','rechts unten','unten rechts','unten links','links unten','links oben']},
@@ -257,7 +292,7 @@
       }
       async function openQuest(day){
         const request=++questRequest, image=document.querySelector('#quest-image'), title=document.querySelector('#modal-title');
-        dialog.classList.add('image-only'); image.hidden=true; image.removeAttribute('src'); colorCanvas.hidden=true; colorControls.hidden=true; originalPixels=null; jigsaw.hidden=true; wordGame.hidden=true; memoryGame.hidden=true; treeGame.hidden=true; snowGame.hidden=true; cancelMemory(); cancelTree(); cancelSnow();
+        dialog.classList.add('image-only'); image.hidden=true; image.removeAttribute('src'); colorCanvas.hidden=true; colorControls.hidden=true; originalPixels=null; jigsaw.hidden=true; wordGame.hidden=true; memoryGame.hidden=true; treeGame.hidden=true; snowGame.hidden=true; mazeGame.hidden=true; cancelMemory(); cancelTree(); cancelSnow(); cancelMaze();
         title.textContent='Wird geladen …';
         document.querySelector('#modal-day').textContent=`Türchen ${day}`;
         dialog.showModal();
@@ -268,6 +303,7 @@
         if(day===10){title.textContent=settings.title || 'Koalas Winterpaare';memoryGame.hidden=false;resetMemory();return;}
         if(day===18){title.textContent=settings.title || 'Lass den Baum leuchten';treeGame.hidden=false;resetTree();return;}
         if(day===22){title.textContent=settings.title || 'Geheimfach';snowGame.hidden=false;resetSnow();return;}
+        if(day===24){title.textContent=settings.title || 'Koalas letzter Weg';mazeGame.hidden=false;resetMaze();return;}
         // Add img/quest-N.gif or img/quest-N.png; GIF takes precedence if both exist.
         const rewardPromise=(async()=>await loadImage(`img/quest-${day}.gif`) || await loadImage(`img/quest-${day}.png`))();
         const [src,puzzleSrc]=await Promise.all([rewardPromise,day===6?loadImage('img/puzzle-6.png'):null]);
@@ -281,6 +317,74 @@
         image.src=src.src; image.alt=`Pixelbild für Türchen ${day}`; image.hidden=day===colorPuzzleDay;
         if(day===colorPuzzleDay)setupColorPuzzle(src.src,request,day);
       }
+      function cancelMaze(){mazeRevision++;cancelSleigh();}
+      function resetMaze(){startMazeLevel(0);}
+      function startMazeLevel(level){
+        cancelMaze();mazeLevel=level;mazeDone=false;mazeReward=null;mazeReveal.hidden=true;mazeNext.hidden=true;mazeLink.hidden=true;mazeControls.hidden=false;mazeGame.querySelector('.maze-reset').hidden=false;sleighGame.hidden=true;sleighRetry.hidden=true;mazeGame.querySelector('.maze-scene').hidden=false;mazeGame.querySelector('.maze-instruction').hidden=false;mazeGame.querySelector('.maze-instruction').textContent='Führe Koala mit den Pfeilen oder benachbarten Feldern zum Stern. Ein falscher Schritt beendet das Spiel.';document.querySelector('#quest-image').hidden=true;mazeStatus.textContent=`Level ${level+1} von 2`;mazeGrid.setAttribute('aria-label',`Labyrinth, Level ${level+1}`);mazeGrid.replaceChildren();
+        const width=mazeMaps[level][0].length;mazeMaps[level].forEach((row,y)=>Array.from(row).forEach((tile,x)=>{const index=y*width+x;if(tile==='S')mazePosition=index;const cell=document.createElement('button');cell.type='button';cell.className='maze-cell';cell.tabIndex=-1;cell.onclick=()=>moveMaze(index);mazeGrid.appendChild(cell);}));renderMaze();
+      }
+      function renderMaze(){
+        Array.from(mazeGrid.children).forEach((_,index)=>updateMazeCell(index));
+      }
+      function updateMazeCell(index){
+        const width=mazeMaps[mazeLevel][0].length,x=index%width,y=Math.floor(index/width),tile=mazeMaps[mazeLevel][y][x],cell=mazeGrid.children[index],current=index===mazePosition,wall=tile==='#';cell.classList.toggle('is-wall',wall);cell.classList.toggle('is-current',current);cell.disabled=mazeDone;cell.setAttribute('aria-label',`Reihe ${y+1}, Feld ${x+1}: ${wall?'Hindernis':current?'Koala':tile==='G'?'Stern':'Weg'}`);cell.innerHTML=current?'<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#koala-art"/></svg>':tile==='G'?'★':'';
+      }
+      async function finishMazeLevel(revision,request){
+        mazeStatus.textContent='Geschafft! Der Hinweis wird geladen …';const reward=await loadImage('img/quest-24.gif') || await loadImage('img/quest-24.png');
+        if(revision!==mazeRevision || request!==questRequest || !dialog.open)return;
+        mazeGame.querySelector('.maze-instruction').hidden=true;
+        if(reward){mazeReward=reward.src;mazeReveal.hidden=false;mazeStatus.textContent='Geschafft! Tippe auf das Bild für deinen Hinweis. ✨';mazeReveal.focus();}
+        else {mazeGame.querySelector('.maze-scene').hidden=true;mazeStatus.textContent='Der Hinweis bleibt noch ein Geheimnis. ✨';mazeNext.hidden=false;mazeNext.focus();}
+      }
+      function moveMaze(index){
+        if(mazeDone)return;const map=mazeMaps[mazeLevel],width=map[0].length,x=index%width,y=Math.floor(index/width),px=mazePosition%width,py=Math.floor(mazePosition/width);
+        if(y<0 || y>=map.length || x<0 || x>=width || map[y][x]==='#' || Math.abs(x-px)+Math.abs(y-py)!==1){mazeDone=true;renderMaze();mazeControls.hidden=true;mazeGame.querySelector('.maze-instruction').hidden=true;mazeStatus.textContent='Falscher Schritt! Spiel vorbei. Starte noch einmal.';mazeGame.querySelector('.maze-reset').focus();return;}
+        const previous=mazePosition;mazePosition=index;mazeStatus.textContent=`Level ${mazeLevel+1} von 2 · Reihe ${y+1}, Feld ${x+1}`;if(map[y][x]==='G')mazeDone=true;if(mazeDone){renderMaze();mazeControls.hidden=true;finishMazeLevel(mazeRevision,questRequest);}else{updateMazeCell(previous);updateMazeCell(index);}
+      }
+      mazeGame.querySelectorAll('.maze-direction').forEach(button=>button.addEventListener('click',()=>{if(mazeLevel!==0 || mazeDone)return;const width=mazeMaps[mazeLevel][0].length,directions={up:-width,down:width,left:-1,right:1};moveMaze(mazePosition+directions[button.dataset.direction]);}));
+      mazeGame.querySelector('.maze-reset').onclick=resetMaze;
+      mazeReveal.onclick=()=>{if(!mazeReward)return;mazeReveal.hidden=true;mazeGame.querySelector('.maze-scene').hidden=true;const image=document.querySelector('#quest-image');image.src=mazeReward;image.alt='Dein Hinweis für Türchen 24';image.hidden=false;mazeStatus.textContent='Hier ist dein Hinweis!';mazeNext.hidden=false;dialog.scrollTop=0;mazeNext.focus();};
+      mazeNext.onclick=()=>{startSleighLevel();dialog.scrollTop=0;};
+      dialog.addEventListener('close',cancelMaze);
+      function cancelSleigh(){if(sleighFrame!==null)cancelAnimationFrame(sleighFrame);sleighFrame=null;sleighRunning=false;sleighLastTime=null;}
+      function startSleighLevel(){
+        cancelMaze();mazeLevel=1;mazeDone=false;mazeNext.hidden=true;mazeLink.hidden=true;mazeReveal.hidden=true;mazeControls.hidden=true;mazeGame.querySelector('.maze-reset').hidden=true;mazeGame.querySelector('.maze-scene').hidden=true;document.querySelector('#quest-image').hidden=true;sleighGame.hidden=false;sleighFlapButton.hidden=false;sleighRetry.hidden=true;
+        const instruction=mazeGame.querySelector('.maze-instruction');instruction.hidden=false;instruction.textContent=`Tippe, um Koalas Schlitten durch ${sleighGoal} Lücken zu fliegen.`;
+        sleighY=132;sleighVelocity=0;sleighPipes=[];sleighSpawn=0;sleighCreated=0;sleighScore=0;sleighLastGap=150;sleighElapsed=0;sleighEnded=false;mazeStatus.textContent='Level 2 von 2: Tippe zum Starten.';drawSleigh();
+      }
+      function drawSleigh(){
+        const ctx=sleighContext;ctx.imageSmoothingEnabled=false;ctx.fillStyle='#b9daf0';ctx.fillRect(0,0,320,300);
+        ctx.fillStyle='#e7f4f4';[[25,30],[128,57],[245,28],[95,220],[275,195],[175,135]].forEach(([x,y])=>ctx.fillRect(x,y,4,4));
+        sleighPipes.forEach(pipe=>{const x=Math.round(pipe.x),top=Math.round(pipe.center-sleighGap/2),bottom=Math.round(pipe.center+sleighGap/2);ctx.fillStyle='#255c49';ctx.fillRect(x,0,48,top);ctx.fillRect(x,bottom,48,300-bottom);ctx.fillStyle='#377c5d';ctx.fillRect(x+6,0,6,top);ctx.fillRect(x+6,bottom,6,300-bottom);ctx.fillStyle='#f6fbf7';ctx.fillRect(x,top-6,48,6);ctx.fillRect(x,bottom,48,6);});
+        ctx.fillStyle='#eef7f3';ctx.fillRect(0,290,320,10);
+        const x=60,y=Math.round(sleighY);
+        ctx.fillStyle='#3b8061';ctx.fillRect(x+3,y+11,11,11);ctx.fillStyle='#f7bc4f';ctx.fillRect(x+7,y+11,3,11);ctx.fillRect(x+3,y+15,11,3);
+        ctx.fillStyle='#7d958c';ctx.fillRect(x+14,y+3,9,10);ctx.fillRect(x+32,y+3,9,10);ctx.fillStyle='#aabcb2';ctx.fillRect(x+19,y+4,17,17);ctx.fillStyle='#d99b92';ctx.fillRect(x+16,y+5,4,5);ctx.fillRect(x+34,y+5,4,5);ctx.fillStyle='#263c3a';ctx.fillRect(x+22,y+10,2,3);ctx.fillRect(x+31,y+10,2,3);ctx.fillRect(x+26,y+12,4,6);ctx.fillStyle='#d85c50';ctx.fillRect(x+19,y+1,16,4);ctx.fillStyle='#fff3dc';ctx.fillRect(x+18,y+4,19,3);
+        ctx.fillStyle='#9b302b';ctx.fillRect(x+2,y+21,39,5);ctx.fillRect(x+5,y+26,32,5);ctx.fillStyle='#d65443';ctx.fillRect(x+5,y+21,35,3);ctx.fillRect(x+37,y+17,5,9);ctx.fillStyle='#f7bc4f';ctx.fillRect(x+9,y+31,4,3);ctx.fillRect(x+31,y+31,4,3);ctx.fillRect(x+2,y+34,39,2);ctx.fillRect(x+40,y+31,4,3);ctx.fillRect(x+44,y+27,4,4);
+      }
+      function finishSleigh(won){
+        cancelSleigh();sleighEnded=true;sleighFlapButton.hidden=true;
+        if(won){mazeGame.querySelector('.maze-instruction').hidden=true;mazeStatus.textContent='Geschafft! Dein Finale wartet. ✨';mazeLink.hidden=false;mazeLink.focus();}
+        else {mazeStatus.textContent='Oh nein! Versuch es noch einmal.';sleighRetry.hidden=false;sleighRetry.focus();}
+      }
+      function sleighTick(time){
+        if(!sleighRunning || !dialog.open || mazeLevel!==1)return;
+        const dt=sleighLastTime===null?0:Math.min((time-sleighLastTime)/1000,.05);sleighLastTime=time;
+        sleighVelocity=Math.min(sleighVelocity+480*dt,240);sleighY+=sleighVelocity*dt;sleighSpawn+=dt;sleighElapsed+=dt;
+        if(sleighCreated===0 || (sleighSpawn>=2.5 && sleighCreated<sleighGoal)){if(sleighCreated>0)sleighLastGap=Math.max(100,Math.min(200,sleighLastGap+(Math.random()-.5)*100));sleighPipes.push({x:340,center:sleighLastGap,passed:false});sleighCreated++;sleighSpawn=0;}
+        for(const pipe of sleighPipes){pipe.x-=100*dt;if(!pipe.passed && pipe.x+48<60){pipe.passed=true;sleighScore++;mazeStatus.textContent=`Level 2 von 2: ${sleighScore} von ${sleighGoal} Lücken geschafft.`;}}
+        sleighPipes=sleighPipes.filter(pipe=>pipe.x+48>=-2);drawSleigh();
+        if(sleighY<0 || sleighY+sleighHeight>290 || sleighPipes.some(pipe=>60+sleighWidth>pipe.x && 60<pipe.x+48 && (sleighY<pipe.center-sleighGap/2 || sleighY+sleighHeight>pipe.center+sleighGap/2))){finishSleigh(false);return;}
+        if(sleighScore>=sleighGoal && sleighElapsed>=60){finishSleigh(true);return;}sleighFrame=requestAnimationFrame(sleighTick);
+      }
+      function flapSleigh(){
+        if(mazeLevel!==1 || sleighEnded || !dialog.open)return;sleighVelocity=-185;
+        if(!sleighRunning){sleighRunning=true;sleighLastTime=null;mazeStatus.textContent=`Level 2 von 2: 0 von ${sleighGoal} Lücken geschafft.`;sleighFrame=requestAnimationFrame(sleighTick);}
+      }
+      sleighFlapButton.onclick=flapSleigh;
+      sleighCanvas.addEventListener('pointerdown',event=>{event.preventDefault();flapSleigh();});
+      sleighCanvas.addEventListener('keydown',event=>{if(event.key===' ' || event.key==='Enter' || event.key==='ArrowUp'){event.preventDefault();if(!event.repeat)flapSleigh();}});
+      sleighRetry.onclick=()=>{startSleighLevel();sleighFlapButton.focus();};
       function cancelSnow(){snowRevision++;}
       function resetSnow(){
         cancelSnow();snowRound=0;snowDone=false;snowReward=null;snowLastDetail=null;snowChanges=['missing','thin','thin','thick','thick'];for(let i=snowChanges.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[snowChanges[i],snowChanges[j]]=[snowChanges[j],snowChanges[i]];}snowVariants=[...snowDesigns];for(let i=snowVariants.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[snowVariants[i],snowVariants[j]]=[snowVariants[j],snowVariants[i]];}snowReveal.hidden=true;snowGame.querySelector('.snow-scene').hidden=false;snowGame.querySelector('.snow-instruction').hidden=false;document.querySelector('#quest-image').hidden=true;snowGrid.replaceChildren();
